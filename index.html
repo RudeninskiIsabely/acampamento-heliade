@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122340">
+<title>Acampamento Heliade</title>
+<meta name="description" content="A mitologia nunca morreu. Ela apenas espera por novos herdeiros.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23122340%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%23d4ad56%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marinho:#122340;
+  --azul:#1f3f6b;
+  --neve:#f4f7fa;
+  --ouro:#d4ad56;
+  --ouro-escuro:#9a7420;
+  --gelo:#a9bbd0;
+  --titulo:"Marcellus","Trajan Pro",Georgia,serif;
+  --texto:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --greca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 14H28M5 14V2H23V10H13' fill='none' stroke='%23d4ad56' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--marinho);scroll-behavior:smooth}
+body{font-family:var(--texto);background:var(--marinho);color:var(--neve);font-size:16px;line-height:1.65;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:0 24px}
+.greca{height:16px;background:var(--greca) repeat-x left center;background-color:var(--marinho)}
+
+/* Topo */
+.topo{padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:36px}
+.marca{font-size:14px;color:var(--gelo);margin-bottom:72px}
+h1{font-family:var(--titulo);font-weight:400;font-size:clamp(52px,17vw,84px);line-height:.95;letter-spacing:.01em}
+h1 small{display:block;font-size:.3em;letter-spacing:.06em;margin-bottom:12px;color:var(--ouro)}
+.lema{margin-top:28px;font-size:19px;line-height:1.45;max-width:17em;color:var(--neve)}
+.botoes{margin-top:32px;display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 20px;
+  background:var(--ouro);color:var(--marinho);font-weight:600;border-radius:2px}
+.btn:active{background:#bf9a47}
+.btn.claro{background:transparent;border:1px solid rgba(244,247,250,.35);color:var(--neve);font-weight:500}
+.btn::after{content:"›";font-size:22px;line-height:1}
+
+/* Corpo claro (neve) */
+.neve{background:var(--neve);color:var(--marinho);padding-bottom:44px}
+section{padding:52px 0 4px}
+h2{font-family:var(--titulo);font-weight:400;font-size:30px;line-height:1.15;margin-bottom:16px;color:var(--marinho)}
+.neve p{color:#3b4d68;margin-bottom:14px}
+.lista{list-style:none;padding:0;margin-top:20px}
+.lista li{display:flex;gap:14px;padding:14px 0;border-top:1px solid #d3dde8}
+.lista li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;background:var(--ouro)}
+.lista b{font-weight:600;color:var(--marinho)}
+.neve p.aviso{margin-top:28px;padding-left:16px;border-left:3px solid var(--ouro);color:var(--marinho);font-size:18px;line-height:1.45}
+
+.menu{list-style:none;padding:0;margin-top:18px;padding-bottom:8px}
+.menu li{border-top:1px solid #d3dde8}
+.menu li:last-child{border-bottom:1px solid #d3dde8}
+.menu a,.menu .off{display:flex;align-items:center;justify-content:space-between;min-height:58px}
+.menu .nome{font-family:var(--titulo);font-size:22px;color:var(--marinho)}
+.menu .tag{font-size:12.5px;color:#6b7f99}
+.menu a::after{content:"›";color:var(--ouro-escuro);font-size:24px}
+.menu .off .nome{color:#4a5f7c}
+.menu a:active{background:#e6edf4}
+
+/* Ficha */
+.ficha{background:var(--azul);color:var(--neve);padding:44px 0 48px}
+.ficha h2{color:var(--neve)}
+.ficha p{color:var(--gelo);margin-bottom:0}
+.ficha .btn{margin-top:22px}
+
+footer{background:var(--marinho);padding:28px 0 20px;font-size:13px;color:var(--gelo)}
+footer a{color:var(--neve);text-decoration:underline;text-underline-offset:3px}
+footer p{color:var(--gelo);margin-bottom:6px;font-size:13px}
+
+/* Barra */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--marinho);border-top:1px solid rgba(244,247,250,.14);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-size:14px;color:var(--gelo);font-weight:500}
+.bar a.ativo{color:var(--neve);box-shadow:inset 0 -3px 0 var(--ouro)}
+.bar a:active{background:#1a2f52}
+</style>
+</head>
+<body>
+
+<header class="topo" id="inicio">
+  <div class="wrap">
+    <p class="marca">RPG de mitologia</p>
+    <h1><small>Acampamento</small>HELIADE</h1>
+    <p class="lema">A mitologia nunca morreu. Ela apenas espera por novos herdeiros.</p>
+    <div class="botoes">
+      <a class="btn" data-grupo href="#" target="_blank" rel="noopener">Fazer minha ficha</a>
+      <a class="btn claro" href="#linhagens">Ver linhagens</a>
+    </div>
+  </div>
+</header>
+<div class="greca" aria-hidden="true"></div>
+
+<main>
+  <div class="neve"><div class="wrap">
+
+    <section id="sobre">
+      <h2>Você já imaginou ser filho de um deus grego?</h2>
+      <p>Nas terras geladas do norte da Rússia, escondido entre montanhas e florestas, existe um lugar onde os descendentes dos deuses encontram seu destino: o Acampamento Heliade.</p>
+      <p>Aqui, cada semideus carrega uma herança divina, dons extraordinários e um destino que pode mudar o equilíbrio entre os mundos.</p>
+    </section>
+
+    <section>
+      <h2>O que espera por você</h2>
+      <ul class="lista">
+        <li><span><b>RPG interpretativo.</b> Dê voz ao seu personagem.</span></li>
+        <li><span><b>Divindades e linhagens.</b> Diversas heranças mitológicas.</span></li>
+        <li><span><b>Treinos e combates</b> na arena.</span></li>
+        <li><span><b>Missões, aventuras e eventos.</b></span></li>
+        <li><span><b>Amizades, rivalidades e alianças.</b></span></li>
+        <li><span><b>Mistérios antigos</b> e criaturas mitológicas.</span></li>
+        <li><span><b>Uma comunidade</b> para desenvolver sua própria história.</span></li>
+      </ul>
+      <p class="aviso">Mas cuidado: ser descendente dos deuses não significa estar protegido da ira deles.</p>
+    </section>
+
+    <section id="linhagens">
+      <h2>Escolha sua linhagem</h2>
+      <p>Descubra seus poderes. Escreva sua lenda.</p>
+      <ul class="menu" id="menu"></ul>
+    </section>
+
+  </div></div>
+
+  <div class="ficha" id="ficha">
+    <div class="wrap">
+      <h2>O Acampamento Heliade está de portas abertas</h2>
+      <p>Entre no grupo e faça sua ficha.</p>
+      <a class="btn" data-grupo href="#" target="_blank" rel="noopener">Entrar no grupo</a>
+    </div>
+  </div>
+</main>
+
+<div class="greca" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p>Acampamento Heliade</p>
+    <p>Inspirado em <a href="https://www.turminha-do-olimpo.com.br/" target="_blank" rel="noopener">Turminha do Olimpo</a>, com os devidos créditos.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Navegação principal">
+  <div>
+    <a href="#inicio" class="ativo">Início</a>
+    <a href="#linhagens">Linhagens</a>
+    <a data-grupo href="#" target="_blank" rel="noopener">Ficha</a>
+  </div>
+</nav>
+
+<script>
+/* ===== EDITE SÓ AQUI ===== */
+const LINK_GRUPO = "https://chat.whatsapp.com/GtT1oz8pUMr3IGGYY6xxVv?s=cl&p=a&iam=2";
+
+/* Quando a página existir, troque url:null por "arquivo.html" */
+const AREAS = [
+  {nome:"Primordiais",        url:null},
+  {nome:"Titãs",              url:null},
+  {nome:"Deuses Olímpicos",   url:null},
+  {nome:"Deuses Ctônicos",    url:null},
+  {nome:"Deuses Menores",     url:null},
+  {nome:"Deuses Oníricos",    url:null},
+  {nome:"Daemons da Guerra",  url:null},
+  {nome:"Erotes",             url:null},
+  {nome:"Ventos Cardeais",    url:null},
+  {nome:"Subclasses",         url:null},
+  {nome:"Criaturas",          url:null},
+  {nome:"Raças Amaldiçoadas", url:null}
+];
+/* ========================= */
+
+document.querySelectorAll("[data-grupo]").forEach(a => a.href = LINK_GRUPO);
+
+const menu = document.getElementById("menu");
+AREAS.forEach(a => {
+  const li = document.createElement("li");
+  li.innerHTML = a.url
+    ? `<a href="${a.url}"><span class="nome">${a.nome}</span></a>`
+    : `<div class="off"><span class="nome">${a.nome}</span><span class="tag">em breve</span></div>`;
+  menu.appendChild(li);
+});
+
+const links = [...document.querySelectorAll(".bar a[href^='#']")];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(l => l.classList.toggle("ativo", l.getAttribute("href") === "#" + e.target.id));
+}), {threshold:.35});
+["inicio","linhagens"].forEach(id => io.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
