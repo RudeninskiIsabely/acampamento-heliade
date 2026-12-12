@@ -4,7 +4,7 @@
 
 Site oficial do **Acampamento Heliade**, um RPG interpretativo de semideuses nas terras geladas do norte da Rússia. Feito para ser aberto no celular.
 
-**Acesse:** https://SEU-USUARIO.github.io/acampamento-heliade/
+**Acesse:** https://rudeninskiisabely.github.io/acampamento-heliade/
 
 ## O que é
 
