@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122340">
+<title>Ficha de criação · Acampamento Heliade</title>
+<meta name="description" content="Preencha a ficha do seu semideus, copie e envie no grupo do Acampamento Heliade.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23122340%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%23d4ad56%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.voltar{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--gelo)}
+.topo .marca{margin-bottom:56px}
+.topo h1{font-size:clamp(52px,17vw,80px)}
+.passos{list-style:none;padding:0;margin-top:18px;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:16px;padding:16px 0;border-top:1px solid #d3dde8;color:#3b4d68}
+.passos li:last-child{border-bottom:1px solid #d3dde8}
+.passos li::before{content:counter(p);flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--titulo);font-size:18px;background:var(--marinho);color:var(--ouro)}
+.passos b{color:var(--marinho);font-weight:600}
+h3{font-family:var(--titulo);font-weight:400;font-size:24px;margin:34px 0 6px;color:var(--marinho)}
+.campo{margin-top:16px}
+.campo label{display:block;font-weight:600;font-size:15px;color:var(--marinho);margin-bottom:6px}
+.campo .dica{display:block;font-weight:400;font-size:13px;color:#5d7089;margin-top:1px}
+.campo input,.campo textarea{width:100%;font:inherit;font-size:16px;color:var(--marinho);background:#fff;border:1px solid #c3d0de;
+  border-radius:2px;padding:12px 14px;min-height:48px;line-height:1.5;-webkit-appearance:none;appearance:none}
+.campo textarea{resize:vertical;min-height:112px}
+.campo input:focus,.campo textarea:focus{outline:2px solid var(--ouro);outline-offset:1px;border-color:var(--ouro)}
+button.btn{width:100%;border:0;font-family:var(--texto);font-size:16px;cursor:pointer}
+button.btn.claro{border:1px solid #b6c4d4;color:var(--marinho);background:transparent}
+.acoes{margin-top:30px;display:flex;flex-direction:column;gap:10px}
+#status{min-height:22px;margin-top:12px;font-size:14px;color:var(--marinho)}
+#status.erro{color:#8a4b00}
+details{margin-top:26px;border-top:1px solid #d3dde8;border-bottom:1px solid #d3dde8}
+summary{cursor:pointer;padding:15px 0;font-family:var(--titulo);font-size:20px;color:var(--marinho);list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--ouro-escuro)}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+pre#previa{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--texto);font-size:14px;line-height:1.55;
+  background:#fff;color:var(--marinho);border:1px solid #d3dde8;border-left:3px solid var(--ouro);padding:16px;margin:0 0 18px;max-height:360px;overflow:auto}
+.nota{font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="topo" id="inicio">
+  <div class="wrap">
+    <p class="marca"><a class="voltar" href="index.html">‹ Início</a></p>
+    <h1><small>Ficha de criação</small>FICHA</h1>
+    <p class="lema">Preencha aqui, copie e cole no grupo.</p>
+  </div>
+</header>
+<div class="greca" aria-hidden="true"></div>
+
+<main>
+  <div class="neve"><div class="wrap">
+
+    <section>
+      <h2>Como entrar</h2>
+      <ol class="passos">
+        <li><span><b>Preencha</b> os campos abaixo com os dados do jogador e do seu semideus.</span></li>
+        <li><span><b>Copie a ficha</b> pronta com o botão no final.</span></li>
+        <li><span><b>Entre no grupo</b> e cole a ficha na conversa.</span></li>
+      </ol>
+    </section>
+
+    <section id="formulario">
+      <h2>Sua ficha</h2>
+      <p class="nota">O que você escreve fica salvo neste aparelho, então pode fechar e voltar depois.</p>
+      <div id="form"></div>
+
+      <details>
+        <summary>Ver como vai ficar</summary>
+        <pre id="previa"></pre>
+      </details>
+
+      <div class="acoes">
+        <button class="btn" id="copiar" type="button">Copiar ficha</button>
+        <button class="btn claro" id="limpar" type="button">Limpar tudo</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+  </div></div>
+
+  <div class="ficha">
+    <div class="wrap">
+      <h2>Ficha copiada?</h2>
+      <p>Entre no grupo e cole a ficha para a staff.</p>
+      <a class="btn" href="https://chat.whatsapp.com/GtT1oz8pUMr3IGGYY6xxVv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Entrar no grupo</a>
+    </div>
+  </div>
+</main>
+
+<div class="greca" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p>Acampamento Heliade</p>
+    <p>Inspirado em <a href="https://www.turminha-do-olimpo.com.br/" target="_blank" rel="noopener">Turminha do Olimpo</a>, com os devidos créditos.</p>
+  </div>
+</footer>
+
+<datalist id="progenitores">
+    <option value="Caos">
+    <option value="Ananque">
+    <option value="Érebo">
+    <option value="Nyx">
+    <option value="Éter">
+    <option value="Hemera">
+    <option value="Urano">
+    <option value="Gaia">
+    <option value="Pontos">
+    <option value="Tálassa">
+    <option value="Physis">
+    <option value="Sentinelas do Tártaro">
+    <option value="Cronos">
+    <option value="Reia">
+    <option value="Céos">
+    <option value="Febe">
+    <option value="Crio">
+    <option value="Têmis">
+    <option value="Hiperião">
+    <option value="Teia">
+    <option value="Jápeto">
+    <option value="Mnemósine">
+    <option value="Oceano">
+    <option value="Tétis">
+    <option value="Hélio">
+    <option value="Selene">
+    <option value="Eos">
+    <option value="Ofíon">
+    <option value="Aetna">
+    <option value="Atlas">
+    <option value="Zeus">
+    <option value="Hera">
+    <option value="Poseidon">
+    <option value="Deméter">
+    <option value="Ares">
+    <option value="Atena">
+    <option value="Apolo">
+    <option value="Ártemis">
+    <option value="Hefesto">
+    <option value="Afrodite">
+    <option value="Hermes">
+    <option value="Dionísio">
+    <option value="Hades">
+    <option value="Perséfone">
+    <option value="Hécate">
+    <option value="Melinoe">
+    <option value="Macária">
+    <option value="Tânatos">
+    <option value="Anfitrite">
+    <option value="Despina">
+    <option value="Hebe">
+    <option value="Íris">
+    <option value="Éris">
+    <option value="Momo">
+    <option value="Nêmesis">
+    <option value="Tique">
+    <option value="Éolo">
+    <option value="Jano">
+    <option value="Hipnos">
+    <option value="Morfeu">
+    <option value="Fântaso">
+    <option value="Ícelo">
+    <option value="Niké">
+    <option value="Ênio">
+    <option value="Lissa">
+    <option value="Fobos">
+    <option value="Deimos">
+    <option value="Harmonia">
+    <option value="Eros">
+    <option value="Anteros">
+    <option value="Pothos">
+    <option value="Himeros">
+    <option value="Hedilogos">
+    <option value="Hermafroditos">
+    <option value="Bóreas">
+    <option value="Noto">
+    <option value="Euro">
+    <option value="Zéfiro">
+</datalist>
+
+<nav class="bar" aria-label="Navegação principal">
+  <div>
+    <a href="index.html">Início</a>
+    <a href="index.html#linhagens">Linhagens</a>
+    <a href="ficha.html" class="ativo">Ficha</a>
+  </div>
+</nav>
+
+<script>
+const MOLDE = {
+  "head": "```☀️ 𓆩 𝐀𝐂𝐀𝐌𝐏𝐀𝐌𝐄𝐍𝐓𝐎 𝐇𝐄𝐋𝐈𝐀𝐃𝐄 𓆪```",
+  "title": "              *𝐅𝐈𝐂𝐇𝐀 𝐃𝐄 𝐂𝐑𝐈𝐀𝐂̧𝐀̃𝐎*",
+  "sep": "━━━━━━━━━━━━━━━━━━",
+  "jog": " ✦ 𝐃𝐀𝐃𝐎𝐒 𝐃𝐎 𝐉𝐎𝐆𝐀𝐃𝐎𝐑",
+  "sem": " ⚔️ 𝐃𝐀𝐃𝐎𝐒 𝐃𝐎 𝐒𝐄𝐌𝐈𝐃𝐄𝐔𝐒",
+  "add": " ☀️ 𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐂̧𝐎̃𝐄𝐒 𝐀𝐃𝐈𝐂𝐈𝐎𝐍𝐀𝐈𝐒",
+  "foot": "*𓆩 Sob a luz de Hélio, os herdeiros jamais perecem na escuridão. 𓆪*"
+};
+
+/* Campos da ficha. "rot" é o rótulo mostrado; "saida" é como aparece no texto copiado. */
+const GRUPOS = [
+  {titulo:"Dados do jogador", cab:"jog", itens:[
+    {id:"jNome", rot:"Nome", saida:"*Nome:* ", dica:"Seu nome, como prefere ser chamado."},
+    {id:"jIdade", rot:"Idade", saida:"*Idade:* ", num:true},
+    {id:"jPron", rot:"Pronomes", saida:"*Pronomes:* ", dica:"Ex.: ela/dela, ele/dele, elu/delu."}]},
+  {titulo:"Dados do semideus", cab:"sem", itens:[
+    {id:"sNome", rot:"Nome completo", saida:"*Nome completo:* "},
+    {id:"sIdade", rot:"Idade", saida:"*Idade:* ", num:true},
+    {id:"sGenero", rot:"Gênero", saida:"*Gênero:* "},
+    {id:"sNac", rot:"Nacionalidade", saida:"*Nacionalidade:* "},
+    {id:"sFace", rot:"Faceclaim (avatar)", saida:"*Faceclaim (avatar):* ", dica:"A pessoa cuja aparência representa o personagem.", fim:true},
+    {id:"sProg", rot:"Progenitor divino", saida:"*Progenitor divino:* ", lista:"progenitores", dica:"Escolha na lista ou digite. Veja as opções em Linhagens.", fim:true},
+    {id:"sHab", rot:"Habilidades básicas", saida:"*Habilidades Básicas*: ", dica:"Talentos comuns, sem poder divino. Ex.: falar vários idiomas.", fim:true},
+    {id:"sArma", rot:"Arma principal (sem magia)", saida:"*Arma principal: (sem magia)* "}]},
+  {titulo:"Informações adicionais", cab:"add", itens:[
+    {id:"aPers", rot:"Personalidade", saida:"*Personalidade:* ", area:true, dica:"Qualidades, defeitos, medos e o que move o personagem."},
+    {id:"aHist", rot:"História resumida", saida:"*História resumida:* ", area:true, dica:"A vida antes, como descobriu ser semideus e o que busca agora."},
+    {id:"aCur", rot:"Curiosidades", saida:"*Curiosidades:* ", area:true, dica:"Gostos, manias e detalhes extras. Pode ficar em branco."}]}
+];
+const OBRIGATORIOS = ["jNome","sNome","sProg","aHist"];
+const CHAVE = "heliade-ficha-v1";
+
+const form = document.getElementById("form");
+const previa = document.getElementById("previa");
+const status = document.getElementById("status");
+const el = {};
+
+GRUPOS.forEach(g => {
+  const h = document.createElement("h3"); h.textContent = g.titulo; form.appendChild(h);
+  g.itens.forEach(c => {
+    const box = document.createElement("div"); box.className = "campo";
+    const lab = document.createElement("label"); lab.htmlFor = c.id; lab.textContent = c.rot;
+    if (c.dica) { const d = document.createElement("span"); d.className = "dica"; d.textContent = c.dica; lab.appendChild(d); }
+    const inp = document.createElement(c.area ? "textarea" : "input");
+    inp.id = c.id; inp.autocomplete = "off";
+    if (!c.area) { inp.type = "text"; if (c.num) inp.inputMode = "numeric"; if (c.lista) inp.setAttribute("list", c.lista); }
+    inp.addEventListener("input", () => { if (c.area) crescer(inp); atualizar(); salvar(); });
+    box.appendChild(lab); box.appendChild(inp); form.appendChild(box);
+    el[c.id] = inp;
+  });
+});
+
+function crescer(t){ t.style.height = "auto"; t.style.height = Math.max(112, t.scrollHeight + 2) + "px"; }
+const val = id => el[id].value.replace(/\s+$/,"").replace(/^\s+/,"");
+
+function montar(){
+  const L = [MOLDE.head, MOLDE.title, "", MOLDE.sep, ""];
+  GRUPOS.forEach((g, i) => {
+    L.push(MOLDE[g.cab], "");
+    g.itens.forEach(c => { L.push(c.saida + val(c.id)); if (c.fim) L.push(""); });
+    L.push("", MOLDE.sep, "");
+  });
+  L.push(MOLDE.foot);
+  return L.join("\n").replace(/\n{3,}/g, "\n\n");
+}
+function atualizar(){ previa.textContent = montar(); }
+
+function salvar(){
+  try { const o = {}; Object.keys(el).forEach(k => o[k] = el[k].value); localStorage.setItem(CHAVE, JSON.stringify(o)); } catch(e){}
+}
+function carregar(){
+  try { const o = JSON.parse(localStorage.getItem(CHAVE) || "{}"); Object.keys(o).forEach(k => { if (el[k]) el[k].value = o[k]; }); } catch(e){}
+  Object.values(el).forEach(e => { if (e.tagName === "TEXTAREA") crescer(e); });
+}
+
+async function copiar(texto){
+  try { await navigator.clipboard.writeText(texto); return true; } catch(e){}
+  const t = document.createElement("textarea");
+  t.value = texto; t.style.position = "fixed"; t.style.opacity = "0";
+  document.body.appendChild(t); t.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch(_){}
+  t.remove(); return ok;
+}
+
+document.getElementById("copiar").addEventListener("click", async () => {
+  const faltam = OBRIGATORIOS.filter(id => !val(id));
+  const nomes = faltam.map(id => GRUPOS.flatMap(g => g.itens).find(c => c.id === id).rot);
+  const ok = await copiar(montar());
+  status.className = ok && !faltam.length ? "" : "erro";
+  if (!ok) status.textContent = "Não consegui copiar. Abra \"Ver como vai ficar\", selecione o texto e copie manualmente.";
+  else if (faltam.length) status.textContent = "Ficha copiada, mas ainda faltam: " + nomes.join(", ") + ".";
+  else status.textContent = "Ficha copiada! Agora é só colar no grupo.";
+});
+
+document.getElementById("limpar").addEventListener("click", () => {
+  if (document.getElementById("limpar").dataset.certo === "1") {
+    Object.values(el).forEach(e => { e.value = ""; if (e.tagName === "TEXTAREA") crescer(e); });
+    atualizar(); salvar(); status.className = ""; status.textContent = "Ficha limpa.";
+    delete document.getElementById("limpar").dataset.certo; document.getElementById("limpar").textContent = "Limpar tudo";
+  } else {
+    document.getElementById("limpar").dataset.certo = "1";
+    document.getElementById("limpar").textContent = "Toque de novo para apagar tudo";
+    setTimeout(() => { const b = document.getElementById("limpar"); delete b.dataset.certo; b.textContent = "Limpar tudo"; }, 3500);
+  }
+});
+
+carregar(); atualizar();
+</script>
+</body>
+</html>
