@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122340">
+<title>Acampamento Heliade</title>
+<meta name="description" content="A mitologia nunca morreu. Ela apenas espera por novos herdeiros.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23122340%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%23d4ad56%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo" id="inicio">
+  <div class="wrap">
+    <p class="marca">RPG de mitologia</p>
+    <h1><small>Acampamento</small>HELIADE</h1>
+    <p class="lema">A mitologia nunca morreu. Ela apenas espera por novos herdeiros.</p>
+    <div class="botoes">
+      <a class="btn" href="ficha.html">Fazer minha ficha</a>
+      <a class="btn claro" href="#linhagens">Ver linhagens</a>
+    </div>
+  </div>
+</header>
+<div class="greca" aria-hidden="true"></div>
+
+<main>
+  <div class="neve"><div class="wrap">
+
+    <section id="sobre">
+      <h2>Você já imaginou ser filho de um deus grego?</h2>
+      <p>Nas terras geladas do norte da Rússia, escondido entre montanhas e florestas, existe um lugar onde os descendentes dos deuses encontram seu destino: o Acampamento Heliade.</p>
+      <p>Aqui, cada semideus carrega uma herança divina, dons extraordinários e um destino que pode mudar o equilíbrio entre os mundos.</p>
+    </section>
+
+    <section id="historia">
+      <h2>História do Acampamento Heliade</h2>
+      <p>O Acampamento Heliade foi criado como um refúgio para proteger os filhos dos deuses gregos contra monstros e outras ameaças sobrenaturais. Localizado no norte da Rússia, próximo a Murmansk e ao Mar de Barents, permanece escondido entre montanhas nevadas e florestas boreais.</p>
+      <p>Seu nome homenageia os Heliades, ligados à linhagem de Hélio, deus do Sol. No centro do acampamento encontra-se a Chama Sagrada de Hélio, símbolo de proteção, esperança e união entre os semideuses.</p>
+      <p>Com arquitetura inspirada nas culturas grega e russa, Heliade oferece abrigo, treinamento, conhecimento e convivência aos seus habitantes.</p>
+      <p>Entretanto, uma ameaça recente começou a enfraquecer a chama sagrada. Estranhos fenômenos, proteções falhando e sonhos misteriosos passaram a assombrar os semideuses.</p>
+      <p>Uma antiga inscrição encontrada na floresta trouxe um aviso:</p>
+      <blockquote class="inscricao grande">Não abram o túmulo.</blockquote>
+      <p>E uma voz misteriosa deixou uma última mensagem:</p>
+      <blockquote class="inscricao">O que foi enterrado não esqueceu o caminho de volta.</blockquote>
+    </section>
+
+    <section>
+      <h2>O que espera por você</h2>
+      <ul class="lista">
+        <li><span><b>RPG interpretativo.</b> Dê voz ao seu personagem.</span></li>
+        <li><span><b>Divindades e linhagens.</b> Diversas heranças mitológicas.</span></li>
+        <li><span><b>Treinos e combates</b> na arena.</span></li>
+        <li><span><b>Missões, aventuras e eventos.</b></span></li>
+        <li><span><b>Amizades, rivalidades e alianças.</b></span></li>
+        <li><span><b>Mistérios antigos</b> e criaturas mitológicas.</span></li>
+        <li><span><b>Uma comunidade</b> para desenvolver sua própria história.</span></li>
+      </ul>
+      <p class="aviso">Mas cuidado: ser descendente dos deuses não significa estar protegido da ira deles.</p>
+    </section>
+
+    <section id="linhagens">
+      <h2>Escolha sua linhagem</h2>
+      <p>Descubra seus poderes. Escreva sua lenda.</p>
+      <ul class="menu" id="menu"></ul>
+    </section>
+
+  </div></div>
+
+  <div class="ficha" id="ficha">
+    <div class="wrap">
+      <h2>O Acampamento Heliade está de portas abertas</h2>
+      <p>Veja como fazer sua ficha e entre no grupo.</p>
+      <a class="btn" href="ficha.html">Fazer minha ficha</a>
+    </div>
+  </div>
+</main>
+
+<div class="greca" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p>Acampamento Heliade</p>
+    <p>Inspirado em <a href="https://www.turminha-do-olimpo.com.br/" target="_blank" rel="noopener">Turminha do Olimpo</a>, com os devidos créditos.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Navegação principal">
+  <div>
+    <a href="#inicio" class="ativo">Início</a>
+    <a href="#historia">História</a>
+    <a href="#linhagens">Linhagens</a>
+    <a href="ficha.html">Ficha</a>
+  </div>
+</nav>
+
+<script>
+/* ===== EDITE SÓ AQUI: áreas do menu ===== */
+/* Quando a página existir, troque url:null por "arquivo.html" */
+const AREAS = [
+  {nome:"Primordiais",        url:"primordiais.html"},
+  {nome:"Titãs",              url:null},
+  {nome:"Deuses Olímpicos",   url:null},
+  {nome:"Deuses Ctônicos",    url:null},
+  {nome:"Deuses Menores",     url:null},
+  {nome:"Deuses Oníricos",    url:null},
+  {nome:"Daemons da Guerra",  url:null},
+  {nome:"Erotes",             url:null},
+  {nome:"Ventos Cardeais",    url:null},
+  {nome:"Subclasses",         url:null},
+  {nome:"Criaturas",          url:null},
+  {nome:"Raças Amaldiçoadas", url:null}
+];
+/* ======================================== */
+
+const menu = document.getElementById("menu");
+AREAS.forEach(a => {
+  const li = document.createElement("li");
+  li.innerHTML = a.url
+    ? `<a href="${a.url}"><span class="nome">${a.nome}</span></a>`
+    : `<div class="off"><span class="nome">${a.nome}</span><span class="tag">em breve</span></div>`;
+  menu.appendChild(li);
+});
+
+const links = [...document.querySelectorAll(".bar a[href^='#']")];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(l => l.classList.toggle("ativo", l.getAttribute("href") === "#" + e.target.id));
+}), {threshold:.35});
+["inicio","historia","linhagens"].forEach(id => io.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
