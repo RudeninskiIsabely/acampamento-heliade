@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122340">
+<title>Erotes · Acampamento Heliade</title>
+<meta name="description" content="Os Erotes personificam as muitas formas do amor e do desejo. Acampamento Heliade.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23122340%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%23d4ad56%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.voltar{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--gelo)}
+.topo .marca{margin-bottom:56px}
+.topo h1{font-size:clamp(40px,12.5vw,68px);overflow-wrap:anywhere}
+.topo .lema{font-size:18px}
+.menu a,.menu .off{padding:10px 0}
+.menu .desc{display:block;font-family:var(--texto);font-size:14px;color:#4a5f7c;line-height:1.4;margin-top:1px}
+.menu .tag{flex:none;margin-left:12px}
+h3{font-family:var(--titulo);font-weight:400;font-size:24px;margin:30px 0 4px;color:var(--marinho)}
+.nota{font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="topo" id="inicio">
+  <div class="wrap">
+    <p class="marca"><a class="voltar" href="index.html#linhagens">‹ Todas as linhagens</a></p>
+    <h1><small>Linhagem</small>EROTES</h1>
+    <p class="lema">Os deuses do amor em todas as suas formas.</p>
+  </div>
+</header>
+<div class="greca" aria-hidden="true"></div>
+
+<main>
+  <div class="neve"><div class="wrap">
+
+    <section>
+      <h2>Amor, desejo e tudo o que o cerca</h2>
+      <p>Os Erotes são os deuses alados do amor. Cada um representa uma face do sentimento: o desejo, a saudade, a paixão, a doce conversa, o amor correspondido.</p>
+      <p>Seus filhos sentem e influenciam laços entre as pessoas, para o bem ou para o mal.</p>
+    </section>
+
+    <section id="divindades">
+      <h2>Escolha seu progenitor</h2>
+      <div id="grupos"></div>
+      <p class="nota" style="margin-top:14px">Cada página aparece aqui quando estiver pronta.</p>
+    </section>
+
+    <section>
+      <h2>O amor tem muitos rostos</h2>
+      <p>Os gregos separavam o amor em vários deuses porque ele nunca é uma coisa só: pode curar, ferir, aproximar ou separar. Os Erotes lembram que sentimentos divinos pedem cuidado.</p>
+    </section>
+
+  </div></div>
+
+  <div class="ficha">
+    <div class="wrap">
+      <h2>Quem toca o seu coração?</h2>
+      <p>Escolha este progenitor na sua ficha e entre no grupo.</p>
+      <a class="btn" href="ficha.html">Fazer minha ficha</a>
+    </div>
+  </div>
+</main>
+
+<div class="greca" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p>Acampamento Heliade</p>
+    <p>Estrutura inspirada na página de <a href="https://www.turminha-do-olimpo.com.br/poderes-e-habilidades-erotes/" target="_blank" rel="noopener">Erotes da Turminha do Olimpo</a>, com os devidos créditos.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Navegação principal">
+  <div>
+    <a href="index.html">Início</a>
+    <a href="index.html#linhagens" class="ativo">Linhagens</a>
+    <a href="ficha.html">Ficha</a>
+  </div>
+</nav>
+
+<script>
+/* Quando existir a página de cada item, troque url:null por "arquivo.html" */
+const GRUPOS = [
+  {
+    "titulo": "",
+    "itens": [
+      {
+        "nome": "Eros",
+        "desc": "O amor e o desejo",
+        "url": null
+      },
+      {
+        "nome": "Anteros",
+        "desc": "O amor correspondido e o vingador do amor desprezado",
+        "url": null
+      },
+      {
+        "nome": "Pothos",
+        "desc": "A saudade e o anseio por quem está longe",
+        "url": null
+      },
+      {
+        "nome": "Himeros",
+        "desc": "O desejo ardente",
+        "url": null
+      },
+      {
+        "nome": "Hedilogos",
+        "desc": "A doçura das palavras e a adulação",
+        "url": null
+      },
+      {
+        "nome": "Hermafroditos",
+        "desc": "A união das naturezas, filho de Hermes e Afrodite",
+        "url": null
+      }
+    ]
+  }
+];
+
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const box = document.getElementById("grupos");
+GRUPOS.forEach(g => {
+  if (g.titulo) { const h = document.createElement("h3"); h.textContent = g.titulo; box.appendChild(h); }
+  const ul = document.createElement("ul"); ul.className = "menu";
+  g.itens.forEach(p => {
+    const li = document.createElement("li");
+    const corpo = `<span><span class="nome">${esc(p.nome)}</span><span class="desc">${esc(p.desc)}</span></span>`;
+    li.innerHTML = p.url ? `<a href="${esc(p.url)}">${corpo}</a>` : `<div class="off">${corpo}<span class="tag">em breve</span></div>`;
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+});
+</script>
+</body>
+</html>
