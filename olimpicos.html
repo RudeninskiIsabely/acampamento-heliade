@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122340">
+<title>Deuses Olímpicos · Acampamento Heliade</title>
+<meta name="description" content="Os Deuses Olímpicos governam o mundo do Monte Olimpo. Acampamento Heliade.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23122340%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%23d4ad56%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.voltar{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--gelo)}
+.topo .marca{margin-bottom:56px}
+.topo h1{font-size:clamp(44px,14vw,68px)}
+.topo .lema{font-size:18px}
+.menu a,.menu .off{padding:10px 0}
+.menu .desc{display:block;font-family:var(--texto);font-size:14px;color:#4a5f7c;line-height:1.4;margin-top:1px}
+.menu .tag{flex:none;margin-left:12px}
+h3{font-family:var(--titulo);font-weight:400;font-size:24px;margin:30px 0 4px;color:var(--marinho)}
+.nota{font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="topo" id="inicio">
+  <div class="wrap">
+    <p class="marca"><a class="voltar" href="index.html#linhagens">‹ Todas as linhagens</a></p>
+    <h1><small>Linhagem</small>OLÍMPICOS</h1>
+    <p class="lema">Os deuses que reinam do alto do Monte Olimpo.</p>
+  </div>
+</header>
+<div class="greca" aria-hidden="true"></div>
+
+<main>
+  <div class="neve"><div class="wrap">
+
+    <section>
+      <h2>Os vencedores da Titanomaquia</h2>
+      <p>Os Olímpicos são os deuses que venceram os Titãs e passaram a governar do Monte Olimpo. Cada um rege uma parte da vida de mortais e imortais, do mar à guerra, da música à colheita.</p>
+      <p>São poderosos, vaidosos e imprevisíveis. Ser filho de um deles abre portas, mas também traz inimigos.</p>
+    </section>
+
+    <section id="divindades">
+      <h2>Escolha seu progenitor</h2>
+      <div id="grupos"></div>
+      <p class="nota" style="margin-top:14px">Cada página de divindade aparece aqui quando estiver pronta.</p>
+    </section>
+
+    <section>
+      <h2>O mundo dividido</h2>
+      <p>Depois da vitória, Zeus e os irmãos sortearam o mundo. Zeus ficou com o céu, Poseidon com os mares e Hades com o reino dos mortos.</p>
+      <p>O Monte Olimpo é a morada dos deuses e a sede do conselho que decide o rumo do mundo, nem sempre em paz.</p>
+    </section>
+
+  </div></div>
+
+  <div class="ficha">
+    <div class="wrap">
+      <h2>Qual deus é o seu pai ou mãe?</h2>
+      <p>Escolha este progenitor na sua ficha e entre no grupo.</p>
+      <a class="btn" href="ficha.html">Fazer minha ficha</a>
+    </div>
+  </div>
+</main>
+
+<div class="greca" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p>Acampamento Heliade</p>
+    <p>Estrutura inspirada na página de <a href="https://www.turminha-do-olimpo.com.br/poderes-e-habilidade-deuses-olimpianos/" target="_blank" rel="noopener">Deuses Olímpicos da Turminha do Olimpo</a>, com os devidos créditos.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Navegação principal">
+  <div>
+    <a href="index.html">Início</a>
+    <a href="index.html#linhagens" class="ativo">Linhagens</a>
+    <a href="ficha.html">Ficha</a>
+  </div>
+</nav>
+
+<script>
+/* Quando existir a página de cada divindade, troque url:null por "arquivo.html" */
+const GRUPOS = [
+  {
+    "titulo": "",
+    "itens": [
+      {
+        "nome": "Zeus",
+        "desc": "O céu, o trovão e o rei dos deuses",
+        "url": null
+      },
+      {
+        "nome": "Devotos de Hera",
+        "desc": "O casamento, a família e a rainha dos deuses",
+        "url": null
+      },
+      {
+        "nome": "Poseidon",
+        "desc": "Os mares, os terremotos e os cavalos",
+        "url": null
+      },
+      {
+        "nome": "Deméter",
+        "desc": "A colheita e a agricultura",
+        "url": null
+      },
+      {
+        "nome": "Ares",
+        "desc": "A guerra e a violência do combate",
+        "url": null
+      },
+      {
+        "nome": "Atena",
+        "desc": "A sabedoria e a estratégia",
+        "url": null
+      },
+      {
+        "nome": "Apolo",
+        "desc": "O sol, a música, a cura e a profecia",
+        "url": null
+      },
+      {
+        "nome": "Caçadoras de Ártemis",
+        "desc": "A caça, a lua e a vida selvagem",
+        "url": null
+      },
+      {
+        "nome": "Hefesto",
+        "desc": "O fogo, a forja e os artesãos",
+        "url": null
+      },
+      {
+        "nome": "Afrodite",
+        "desc": "O amor e a beleza",
+        "url": null
+      },
+      {
+        "nome": "Hermes",
+        "desc": "Os mensageiros, os viajantes e os ladrões",
+        "url": null
+      },
+      {
+        "nome": "Dionísio",
+        "desc": "O vinho, as festas e o teatro",
+        "url": null
+      }
+    ]
+  }
+];
+
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const box = document.getElementById("grupos");
+GRUPOS.forEach(g => {
+  if (g.titulo) { const h = document.createElement("h3"); h.textContent = g.titulo; box.appendChild(h); }
+  const ul = document.createElement("ul"); ul.className = "menu";
+  g.itens.forEach(p => {
+    const li = document.createElement("li");
+    const corpo = `<span><span class="nome">${esc(p.nome)}</span><span class="desc">${esc(p.desc)}</span></span>`;
+    li.innerHTML = p.url ? `<a href="${esc(p.url)}">${corpo}</a>` : `<div class="off">${corpo}<span class="tag">em breve</span></div>`;
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+});
+</script>
+</body>
+</html>
