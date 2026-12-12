@@ -27,18 +27,17 @@ Entre no grupo e faça a sua ficha: [link do grupo](https://chat.whatsapp.com/Gt
 | --- | --- |
 | Início | Pronta |
 | Primordiais | Pronta |
-| Ananque (dentro de Primordiais) | Estrutura pronta, poderes a preencher |
-| Titãs | Em breve |
-| Deuses Olímpicos | Em breve |
-| Deuses Ctônicos | Em breve |
-| Deuses Menores | Em breve |
-| Deuses Oníricos | Em breve |
-| Daemons da Guerra | Em breve |
-| Erotes | Em breve |
-| Ventos Cardeais | Em breve |
-| Subclasses | Em breve |
-| Criaturas | Em breve |
-| Raças Amaldiçoadas | Em breve |
+| Titãs | Pronta |
+| Deuses Olímpicos | Pronta |
+| Deuses Ctônicos | Pronta |
+| Deuses Menores | Pronta |
+| Deuses Oníricos | Pronta |
+| Daemons da Guerra | Pronta |
+| Erotes | Pronta |
+| Ventos Cardeais | Pronta |
+| Subclasses | Pronta |
+| Criaturas | Pronta |
+| Raças Amaldiçoadas | Pronta |
 
 ## Para a staff: como editar
 
