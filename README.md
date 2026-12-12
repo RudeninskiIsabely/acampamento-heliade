@@ -25,19 +25,19 @@ Entre no grupo e faça a sua ficha: [link do grupo](https://chat.whatsapp.com/Gt
 
 | Área | Situação |
 | --- | --- |
-| Início | Pronta |
-| Primordiais | Pronta |
-| Titãs | Pronta |
-| Deuses Olímpicos | Pronta |
-| Deuses Ctônicos | Pronta |
-| Deuses Menores | Pronta |
-| Deuses Oníricos | Pronta |
-| Daemons da Guerra | Pronta |
-| Erotes | Pronta |
-| Ventos Cardeais | Pronta |
-| Subclasses | Pronta |
-| Criaturas | Pronta |
-| Raças Amaldiçoadas | Pronta |
+| Início | Em Construção |
+| Primordiais | Em Construção |
+| Titãs | Em Construção |
+| Deuses Olímpicos | Em Construção |
+| Deuses Ctônicos | Em Construção |
+| Deuses Menores | Em Construção |
+| Deuses Oníricos | Em Construção |
+| Daemons da Guerra | Em Construção |
+| Erotes | Em Construção |
+| Ventos Cardeais | Em Construção |
+| Subclasses | Em Construção |
+| Criaturas | Em Construção |
+| Raças Amaldiçoadas | Em Construção |
 
 ## Para a staff: como editar
 
