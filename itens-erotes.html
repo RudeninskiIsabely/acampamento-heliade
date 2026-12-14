@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122340">
+<title>Deuses Erotes · Itens · Acampamento Heliade</title>
+<meta name="description" content="Itens e equipamentos: presentes do amor e do desejo. Acampamento Heliade.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23122340%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%23d4ad56%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.voltar{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--gelo)}
+.topo .marca{margin-bottom:56px}
+.topo h1{font-size:clamp(40px,12.5vw,68px);overflow-wrap:anywhere}
+.topo .lema{font-size:18px}
+.menu a,.menu .off{padding:10px 0}
+.menu .desc{display:block;font-family:var(--texto);font-size:14px;color:#4a5f7c;line-height:1.4;margin-top:1px}
+.menu .tag{flex:none;margin-left:12px}
+h3{font-family:var(--titulo);font-weight:400;font-size:24px;margin:30px 0 4px;color:var(--marinho)}
+.nota{font-size:14px}
+.menu .item{padding:12px 0}
+</style>
+</head>
+<body>
+
+<header class="topo" id="inicio">
+  <div class="wrap">
+    <p class="marca"><a class="voltar" href="itens.html">‹ Itens e equipamentos</a></p>
+    <h1><small>Presentes dos</small>EROTES</h1>
+    <p class="lema">Presentes do amor e do desejo.</p>
+  </div>
+</header>
+<div class="greca" aria-hidden="true"></div>
+
+<main>
+  <div class="neve"><div class="wrap">
+
+    <section>
+      <h2>Itens e equipamentos</h2>
+      <p>Presentes do amor e do desejo, em todas as suas formas.</p>
+      <p>A staff define os itens desta categoria e os efeitos de cada um.</p>
+    </section>
+
+    <section id="divindades">
+      <h2>Itens</h2>
+      <div id="grupos"></div>
+      <p class="nota" style="margin-top:14px">Os itens desta categoria estão sendo definidos pela staff.</p>
+    </section>
+
+
+  </div></div>
+
+  <div class="ficha">
+    <div class="wrap">
+      <h2>Quer um item para o seu personagem?</h2>
+      <p>Fale com a staff no grupo para saber como receber itens.</p>
+      <a class="btn" href="https://chat.whatsapp.com/GtT1oz8pUMr3IGGYY6xxVv?s=cl&amp;amp;p=a&amp;amp;iam=2" target="_blank" rel="noopener">Entrar no grupo</a>
+    </div>
+  </div>
+</main>
+
+<div class="greca" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p>Acampamento Heliade</p>
+    <p>Estrutura inspirada na página de <a href="https://www.turminha-do-olimpo.com.br/presentes-de-reclamacao-filhos-erotes/" target="_blank" rel="noopener">Deuses Erotes · Itens da Turminha do Olimpo</a>, com os devidos créditos.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Navegação principal">
+  <div>
+    <a href="index.html">Início</a>
+    <a href="index.html#linhagens">Linhagens</a>
+    <a href="itens.html" class="ativo">Itens</a>
+    <a href="ficha.html">Ficha</a>
+  </div>
+</nav>
+
+<script>
+/* Quando existir a página de cada item, troque url:null por "arquivo.html" */
+const SEMTAG = true;
+const GRUPOS = [
+  {
+    "titulo": "Itens mágicos",
+    "itens": []
+  },
+  {
+    "titulo": "Itens de ataque",
+    "itens": []
+  },
+  {
+    "titulo": "Itens de defesa",
+    "itens": []
+  }
+];
+
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const box = document.getElementById("grupos");
+GRUPOS.forEach(g => {
+  if (g.titulo) { const h = document.createElement("h3"); h.textContent = g.titulo; box.appendChild(h); }
+  const ul = document.createElement("ul"); ul.className = "menu";
+  if (!g.itens.length) { const n = document.createElement("p"); n.className = "nota"; n.textContent = "Nenhum item cadastrado ainda."; box.appendChild(n); return; }
+  g.itens.forEach(p => {
+    const li = document.createElement("li");
+    const corpo = `<span><span class="nome">${esc(p.nome)}</span><span class="desc">${esc(p.desc || "")}</span>${(p.cargas || p.durab) ? `<span class="desc">${p.cargas ? "Cargas: " + esc(p.cargas) : ""}${p.cargas && p.durab ? " · " : ""}${p.durab ? "Durabilidade: " + esc(p.durab) : ""}</span>` : ""}</span>`;
+    li.innerHTML = p.url ? `<a href="${esc(p.url)}">${corpo}</a>` : (SEMTAG ? `<div class="item">${corpo}</div>` : `<div class="off">${corpo}<span class="tag">em breve</span></div>`);
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+});
+</script>
+</body>
+</html>
