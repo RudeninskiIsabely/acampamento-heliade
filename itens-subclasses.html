@@ -22,6 +22,14 @@
 h3{font-family:var(--titulo);font-weight:400;font-size:24px;margin:30px 0 4px;color:var(--marinho)}
 .nota{font-size:14px}
 .menu .item{padding:12px 0}
+#grupos details{border-top:1px solid #d3dde8}
+#grupos details:last-of-type{border-bottom:1px solid #d3dde8}
+#grupos summary{cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;font-family:var(--titulo);font-size:22px;color:var(--marinho);list-style:none}
+#grupos summary::-webkit-details-marker{display:none}
+#grupos summary::after{content:"+";color:var(--ouro-escuro);font-size:24px}
+#grupos details[open] summary::after{content:"–"}
+.tipos{padding-bottom:14px}
+.tipos h4{font-family:var(--titulo);font-weight:400;font-size:18px;color:var(--ouro-escuro);margin:16px 0 2px}
 </style>
 </head>
 <body>
@@ -45,9 +53,9 @@ h3{font-family:var(--titulo);font-weight:400;font-size:24px;margin:30px 0 4px;co
     </section>
 
     <section id="divindades">
-      <h2>Itens</h2>
+      <h2>Escolha a divindade</h2>
       <div id="grupos"></div>
-      <p class="nota" style="margin-top:14px">Os itens desta categoria estão sendo definidos pela staff.</p>
+      <p class="nota" style="margin-top:14px">Toque em um nome para ver os itens. Eles estão sendo definidos pela staff.</p>
     </section>
 
 
@@ -84,28 +92,140 @@ h3{font-family:var(--titulo);font-weight:400;font-size:24px;margin:30px 0 4px;co
 const SEMTAG = true;
 const GRUPOS = [
   {
-    "titulo": "Itens mágicos",
+    "titulo": "Âmagos de Psiquê",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
     "itens": []
   },
   {
-    "titulo": "Itens de ataque",
+    "titulo": "Amazonas",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
     "itens": []
   },
   {
-    "titulo": "Itens de defesa",
+    "titulo": "Atletas de Héracles",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Cavaleiros de Héstia",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Curandeiros de Asclépio",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Escultores da Vida",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Evocadores de Pandora",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Feiticeiras de Circe",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Guardiões da História",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Menestréis de Orfeu",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Parteiras de Ilítia",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
+    "itens": []
+  },
+  {
+    "titulo": "Tecelãs das Moiras",
+    "tipos": {
+      "magicos": [],
+      "ataque": [],
+      "defesa": []
+    },
     "itens": []
   }
 ];
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stats = p => (p.cargas || p.durab) ? `<span class="desc">${p.cargas ? "Cargas: " + esc(p.cargas) : ""}${p.cargas && p.durab ? " · " : ""}${p.durab ? "Durabilidade: " + esc(p.durab) : ""}</span>` : "";
+const corpoItem = p => `<span><span class="nome">${esc(p.nome)}</span><span class="desc">${esc(p.desc || "")}</span>${stats(p)}</span>`;
+const vazio = txt => { const n = document.createElement("p"); n.className = "nota"; n.textContent = txt; return n; };
 const box = document.getElementById("grupos");
 GRUPOS.forEach(g => {
+  if (g.tipos) {
+    const det = document.createElement("details");
+    const sm = document.createElement("summary"); sm.textContent = g.titulo; det.appendChild(sm);
+    const wrap = document.createElement("div"); wrap.className = "tipos";
+    [["magicos","Itens mágicos"],["ataque","Itens de ataque"],["defesa","Itens de defesa"]].forEach(([k, rot]) => {
+      const h = document.createElement("h4"); h.textContent = rot; wrap.appendChild(h);
+      const lst = g.tipos[k] || [];
+      if (!lst.length) { wrap.appendChild(vazio("Nenhum item cadastrado ainda.")); return; }
+      const u = document.createElement("ul"); u.className = "menu";
+      lst.forEach(p => { const li = document.createElement("li"); li.innerHTML = `<div class="item">${corpoItem(p)}</div>`; u.appendChild(li); });
+      wrap.appendChild(u);
+    });
+    det.appendChild(wrap); box.appendChild(det); return;
+  }
   if (g.titulo) { const h = document.createElement("h3"); h.textContent = g.titulo; box.appendChild(h); }
   const ul = document.createElement("ul"); ul.className = "menu";
-  if (!g.itens.length) { const n = document.createElement("p"); n.className = "nota"; n.textContent = "Nenhum item cadastrado ainda."; box.appendChild(n); return; }
   g.itens.forEach(p => {
     const li = document.createElement("li");
-    const corpo = `<span><span class="nome">${esc(p.nome)}</span><span class="desc">${esc(p.desc || "")}</span>${(p.cargas || p.durab) ? `<span class="desc">${p.cargas ? "Cargas: " + esc(p.cargas) : ""}${p.cargas && p.durab ? " · " : ""}${p.durab ? "Durabilidade: " + esc(p.durab) : ""}</span>` : ""}</span>`;
+    const corpo = corpoItem(p);
     li.innerHTML = p.url ? `<a href="${esc(p.url)}">${corpo}</a>` : (SEMTAG ? `<div class="item">${corpo}</div>` : `<div class="off">${corpo}<span class="tag">em breve</span></div>`);
     ul.appendChild(li);
   });
